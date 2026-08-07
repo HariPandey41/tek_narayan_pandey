@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
 
@@ -31,6 +32,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Service record</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#coverletter">Cover Letter</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -224,6 +226,50 @@
         <span class="tag">Communication &amp; Stakeholder Engagement</span>
         <span class="tag">Training &amp; Coaching Staff</span>
         <span class="tag">Problem Solving &amp; Multitasking</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Cover Letter -->
+  <section id="coverletter" class="section reveal">
+    <div class="section-inner">
+      <p class="section-label">Cover Letter</p>
+      <h2 class="section-title">Pick a field, get the right letter</h2>
+      <p class="cl-intro">Choose the field the role sits in — the letter below reorders and rewrites itself to lead with the matching part of my background.</p>
+
+      <div class="cl-field-picker" id="clFieldPicker" role="group" aria-label="Choose a field">
+        <button class="cl-field-btn" data-field="healthcare" type="button">
+          <span class="cl-field-icon">🏥</span> Healthcare
+        </button>
+        <button class="cl-field-btn" data-field="government" type="button">
+          <span class="cl-field-icon">🏛️</span> Government &amp; Customer Service
+        </button>
+        <button class="cl-field-btn" data-field="hospitality" type="button">
+          <span class="cl-field-icon">🍳</span> Hospitality
+        </button>
+        <button class="cl-field-btn" data-field="retail" type="button">
+          <span class="cl-field-icon">🛒</span> Retail &amp; Operations
+        </button>
+      </div>
+
+      <div class="cl-output-wrap">
+        <div class="cl-placeholder" id="clPlaceholder">
+          <span class="cl-placeholder-icon">✎</span>
+          <p>Select a field above to generate the matching cover letter.</p>
+        </div>
+
+        <div class="cl-letter" id="clLetter" hidden>
+          <div class="cl-letter-bar">
+            <span class="cl-letter-tag" id="clLetterTag">FIELD</span>
+            <div class="cl-letter-actions">
+              <button class="cl-action-btn" id="clCopyBtn" type="button">Copy</button>
+              <button class="cl-action-btn cl-action-btn-primary" id="clDownloadBtn" type="button">Download PDF</button>
+            </div>
+          </div>
+          <div class="cl-letter-body" id="clLetterBody">
+            <!-- filled by script.js -->
+          </div>
+        </div>
       </div>
     </div>
   </section>
